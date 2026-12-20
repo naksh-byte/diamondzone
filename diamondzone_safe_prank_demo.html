@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111018">
+<title>Diamond Generator | Safe Prank Demo</title>
+<style>
+:root{--bg:#0d0c12;--panel:#191720;--gold:#ffbd45;--orange:#ff6b24;--muted:#b7b1c3;--line:#39313f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% -10%,#593018 0%,transparent 42%),linear-gradient(135deg,#0b0a10,#17131d 55%,#0d0c12);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(30deg,transparent 48%,#ffb13b 49%,transparent 50%);background-size:90px 90px}
+.wrap{width:min(100% - 28px,960px);margin:0 auto;padding:22px 0 40px;position:relative}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 24px}
+.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--gold)}.demo{font-size:11px;font-weight:800;letter-spacing:1px;color:#211507;background:var(--gold);padding:7px 10px;border-radius:99px}
+.hero{text-align:center;padding:34px 12px 24px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px}
+h1{font-size:clamp(32px,7vw,58px);line-height:1.02;margin:14px 0 10px;text-transform:uppercase;font-weight:950;text-shadow:0 4px 25px #ff792344}
+h1 em{font-style:normal;color:var(--gold)}.sub{max-width:570px;margin:0 auto;color:var(--muted);line-height:1.6}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.panel{background:linear-gradient(160deg,#211e29,#15131b);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 50px #0007}
+.diamond-art{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:17px;background:radial-gradient(circle,#573c28 0%,#2b2024 42%,#17141c 75%)}
+.gem{font-size:100px;filter:drop-shadow(0 0 25px #69dfff99);animation:float 2.7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(4deg)}}
+.amount{font-size:32px;font-weight:950;color:var(--gold);text-align:center;margin:17px 0 2px}.caption{text-align:center;color:var(--muted);font-size:13px}
+.field{margin-top:18px}.field label{display:block;color:#d8d1df;font-size:13px;font-weight:700;margin-bottom:8px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #514553;background:#100e15;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffbd4520}
+button{width:100%;border:0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:900;cursor:pointer;transition:.2s;margin-top:13px}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(100deg,var(--gold),var(--orange));color:#211306;box-shadow:0 8px 22px #ff792333}
+.google{background:#fff;color:#222}.google b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #ddd;margin-right:8px}
+.note{font-size:11px;color:#aaa2b4;line-height:1.5;text-align:center;margin:12px 0 0}
+.status{min-height:24px;margin-top:13px;color:#ffd98e;font-size:13px;text-align:center;font-weight:700}
+.side h2{font-size:17px;margin:0 0 14px}.steps{display:grid;gap:12px}.step{display:flex;gap:11px;align-items:flex-start;color:#d4cedb;font-size:13px;line-height:1.5}.num{flex:0 0 27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#3a2a1c;color:var(--gold);font-weight:900}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{padding:14px;border-radius:13px;background:#100e15;border:1px solid #302a36}.stat strong{display:block;color:var(--gold);font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.reveal{display:none;margin-top:18px;text-align:center;border:1px solid #57936c;background:#15291e;border-radius:16px;padding:18px}.reveal.show{display:block}.reveal h2{font-size:26px;margin:0 0 8px}.reveal p{color:#c9e6d0;font-size:13px;line-height:1.5;margin:0}
+footer{text-align:center;color:#80798b;font-size:11px;padding:24px 10px 0;line-height:1.6}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.hero{padding-top:22px}.panel{padding:18px}.diamond-art{height:160px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand">DIAMOND<span>ZONE</span></div><div class="demo">UNOFFICIAL PRANK DEMO</div></nav>
+<header class="hero"><div class="eyebrow">LIMITED-TIME FUN EVENT</div><h1>FREE <em>DIAMONDS</em><br>GENERATOR</h1><p class="sub">A gaming-style prank experience. Try the demo, watch the generator animation, and reveal the surprise.</p></header>
+<main class="layout">
+<section class="panel">
+ <div class="diamond-art"><div class="gem">💎</div></div>
+ <div class="amount" id="amount">9,999 DIAMONDS</div><div class="caption">Imaginary reward • demo only</div>
+ <div class="field"><label for="player">Player nickname (optional)</label><input id="player" maxlength="20" placeholder="Enter a fun nickname"></div>
+ <button class="google" id="demoLogin"><b>G</b> Continue with Google — DEMO</button>
+ <p class="note">Demo button only. It does not connect to Google or ask for a password, OTP, or account access.</p>
+ <button class="primary" id="claim" disabled>GENERATE MY DIAMONDS</button>
+ <div class="status" id="status" aria-live="polite">Tap the demo button to begin.</div>
+ <section class="reveal" id="reveal"><h2>😂 YOU GOT PRANKED!</h2><p id="revealText">No account was connected and no private information was collected. Send this harmless prank to a friend!</p></section>
+</section>
+<aside class="panel side">
+ <h2>HOW THIS DEMO WORKS</h2>
+ <div class="steps">
+  <div class="step"><span class="num">1</span><span>Enter any nickname, or leave it blank.</span></div>
+  <div class="step"><span class="num">2</span><span>Tap the clearly labelled demo sign-in button.</span></div>
+  <div class="step"><span class="num">3</span><span>Start the pretend generator and reveal the prank.</span></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="visits">1</strong><span>Visits on this browser</span></div>
+  <div class="stat"><strong>0</strong><span>Passwords collected</span></div>
+ </div>
+ <p class="note" style="text-align:left">Visitor count is stored locally in this browser only. There is no remote admin panel, tracking, or collection of visitor identities.</p>
+</aside>
+</main>
+<footer>Fan-made entertainment demo. Not affiliated with Garena or Free Fire. No real diamonds are provided. Never enter your real account password or OTP on unofficial reward sites.</footer>
+</div>
+<script>
+const key='diamondzone_safe_demo_visits';
+let visits=Number(localStorage.getItem(key)||0)+1;
+localStorage.setItem(key,String(visits));
+document.getElementById('visits').textContent=visits.toLocaleString();
+const login=document.getElementById('demoLogin'),claim=document.getElementById('claim'),status=document.getElementById('status');
+login.addEventListener('click',()=>{login.disabled=true;login.innerHTML='<b>✓</b> Demo sign-in complete';claim.disabled=false;status.textContent='Demo ready! No Google account was used.';});
+claim.addEventListener('click',()=>{
+ claim.disabled=true;let n=0;status.textContent='Generating imaginary diamonds: 0%';
+ const timer=setInterval(()=>{n+=10;status.textContent='Generating imaginary diamonds: '+n+'%';if(n>=100){clearInterval(timer);document.getElementById('amount').textContent='9,999 💎 READY';const name=document.getElementById('player').value.trim();document.getElementById('revealText').textContent=(name?'Hey '+name+', ':'')+'No account was connected and no private information was collected. You got safely pranked!';document.getElementById('reveal').classList.add('show');status.textContent='Demo complete.';}},110);
+});
+</script>
+</body>
+</html>
